@@ -1,4 +1,4 @@
-import { articles } from "../../../lib/articles";
+import { articles } from "../../../../lib/articles";
 
 export async function GET(request: Request) {
   const id = new URL(request.url).pathname.split('/').filter(Boolean).pop();
