@@ -11,8 +11,9 @@ export async function POST(request: Request) {
     }
 
     const targetLanguage = target === "ru" ? "ru" : "uz";
+
     const endpoint = process.env.LIBRETRANSLATE_URL || "https://libretranslate.com/translate";
-    const response = await fetch(endpoint, {
+    const libreResponse = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -23,18 +24,31 @@ export async function POST(request: Request) {
         api_key: process.env.LIBRETRANSLATE_API_KEY || undefined,
       }),
       cache: "no-store",
+      signal: AbortSignal.timeout(8000),
     });
 
-    if (!response.ok) {
-      return Response.json({ error: "Translation service is temporarily unavailable." }, { status: 502 });
+    if (libreResponse.ok) {
+      const libreData = await libreResponse.json();
+      if (libreData.translatedText) {
+        return Response.json({ translation: libreData.translatedText, source: text, target: targetLanguage });
+      }
     }
 
-    const data = await response.json();
-    if (!data.translatedText) {
-      return Response.json({ error: "Translation unavailable for this text." }, { status: 404 });
+    const fallbackEndpoint = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en%7C${targetLanguage}`;
+    const fallbackResponse = await fetch(fallbackEndpoint, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    });
+
+    if (fallbackResponse.ok) {
+      const fallbackData = await fallbackResponse.json();
+      const translated = fallbackData?.responseData?.translatedText;
+      if (typeof translated === "string" && translated.trim()) {
+        return Response.json({ translation: translated, source: text, target: targetLanguage });
+      }
     }
 
-    return Response.json({ translation: data.translatedText, source: text, target: targetLanguage });
+    return Response.json({ error: "Translation service is temporarily unavailable." }, { status: 502 });
   } catch {
     return Response.json({ error: "Unable to reach the translation service." }, { status: 502 });
   }
