@@ -48,9 +48,9 @@ export default function HomePage() {
       <section className="section" id="discover">
         <div className="sectionHeading"><div><p className="eyebrow">Selected reading</p><h2>Featured stories</h2></div><Link href="/search">View all →</Link></div>
         <div className="featuredGrid">
-          <Card id="living-planet" image="photo-1470770841072-f978cf4d019e" category="Environment" title="The Living Planet in a Changing Climate" subtitle="What resilient ecosystems can teach us about adaptation." />
-          <Card id="knowledge-trust" image="photo-1451187580459-43490279c0fa" category="Digital Society" title="The Architecture of Trust in the Age of Algorithms" subtitle="How societies decide what evidence deserves belief." />
-          <Card id="learning-science" image="photo-1523580846011-d3a5bc25702b" category="Education" title="Learning Is a Design Problem" subtitle="How retrieval, feedback, and practice improve durable knowledge." />
+          <Card id="living-planet" image="photo-1470770841072-f978cf4d019e" category="Environment" title="The Living Planet in a Changing Climate" subtitle="What resilient ecosystems can teach us about adaptation" />
+          <Card id="knowledge-trust" image="photo-1451187580459-43490279c0fa" category="Digital Society" title="The Architecture of Trust in the Age of Algorithms" subtitle="How societies decide what information deserves confidence" />
+          <Card id="learning-science" image="photo-1523580846011-d3a5bc25702b" category="Education" title="Learning Is a Design Problem" subtitle="How retrieval, feedback, and practice improve durable understanding" />
         </div>
       </section>
 
@@ -65,7 +65,7 @@ export default function HomePage() {
           </div>
         </div>
         <aside className="popular">
-          <p class="eyebrow">Most read this week</p>
+          <p className="eyebrow">Most read this week</p>
           <ol>
             <li><Link href="/article/exoplanets"><b>01</b><span>Reading the Atmospheres of Other Worlds<small>Space &amp; Astronomy</small></span></Link></li>
             <li><Link href="/article/human-microbiome"><b>02</b><span>The Human Microbiome<small>Medicine</small></span></Link></li>
@@ -78,7 +78,7 @@ export default function HomePage() {
       <section className="section" id="subjects">
         <div className="sectionHeading"><div><p className="eyebrow">Browse the collection</p><h2>Explore subjects</h2></div></div>
         <div className="subjectGrid">
-          {[["Science & Technology","science-technology","01"],["Artificial Intelligence","artificial-intelligence","02"],["Environment & Climate","environment-climate","03"],["Psychology","psychology","04"],["Philosophy","philosophy","05"],["History & Civilization","history-civilization","06"],["Economics & Finance","economics-finance","07"],["Medicine & Biology","medicine-human-biology","08"],["Space & Astronomy","space-astronomy","09"],["Mathematics","mathematics","10"],["Literature & Culture","literature-culture","11"],["Modern World Issues","modern-world-issues","12"]].map(s => <Link className="subject" href={`/subject/${s[1]}`} key={s[1]}><b>{s[2]}</b><span>{s[0]}</span><i>→</i></Link>)}
+          {[["Science & Technology","science-technology","01"],["Artificial Intelligence","artificial-intelligence","02"],["Environment & Climate","environment-climate","03"],["Psychology","psychology","04"],["History & Culture","history-culture","05"],["Education","education","06"]].map(([name,slug,number])=><Link href={`/subject/${slug}`} key={slug}><b>{number}</b><span>{name}</span><i>→</i></Link>)}
         </div>
       </section>
 
@@ -87,5 +87,5 @@ export default function HomePage() {
   );
 }
 
-function Card({id,image,category,title,subtitle}:{id:string,image:string,category:string,title:string,subtitle:string}){return <Link className="featureCard" href={`/article/${id}`}><div className="cardImage"><img src={`https://images.unsplash.com/${image}?auto=format&fit=crop&w=900&q=82`} alt="" /><span>7 min</span></div><p>{category}</p><h3>{title}</h3><div>{subtitle}<b>→</b></div></Link>}
-function Row({id,image,category,title,date}:{id:string,image:string,category:string,title:string,date:string}){return <Link className="row" href={`/article/${id}`}><img src={`https://images.unsplash.com/${image}?auto=format&fit=crop&w=300&q=82`} alt="" /><div><p>{category}</p><h3>{title}</h3></div><time>{date}</time><b>→</b></Link>}
+function Card({id,image,category,title,subtitle}:{id:string,image:string,category:string,title:string,subtitle:string}){return <Link className="featureCard" href={`/article/${id}`}><div className="cardImage"><img src={`https://images.unsplash.com/${image}?auto=format&fit=crop&w=900&q=80`} alt="" /></div><p>{category}</p><h3>{title}</h3><span>{subtitle}</span></Link>}
+function Row({id,image,category,title,date}:{id:string,image:string,category:string,title:string,date:string}){return <Link className="row" href={`/article/${id}`}><img src={`https://images.unsplash.com/${image}?auto=format&fit=crop&w=300&q=80`} alt="" /><div><p>{category}</p><h3>{title}</h3></div><time>{date}</time><b>→</b></Link>}
