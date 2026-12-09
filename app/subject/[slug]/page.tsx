@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { articles, categories } from "../../lib/articles";
+import { categories, articles } from "../../../lib/articles";
 
 export function generateStaticParams(){return categories.map(([,slug])=>({slug}))}
 export default function SubjectPage({params}:{params:{slug:string}}){

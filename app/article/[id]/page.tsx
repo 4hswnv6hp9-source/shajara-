@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { articles } from "../../lib/articles";
-import ReaderControls from "../../components/ReaderControls";
+import { articles } from "../../../lib/articles";
+import ReaderControls from "../../../components/ReaderControls";
 
 export function generateStaticParams(){return articles.map(a=>({id:a.id}))}
 export function generateMetadata({params}:{params:{id:string}}){const a=articles.find(x=>x.id===params.id);return {title:a?`${a.title} — The Knowledge Library`:"Article — The Knowledge Library",description:a?.subtitle}}

@@ -1,4 +1,4 @@
-import { articles } from "../../lib/articles";
+import { articles } from "../lib/articles";
 
 export default function SearchResults({ query }: { query: string }) {
   const normalized = query.trim().toLowerCase();
