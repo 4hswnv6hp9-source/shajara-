@@ -3,18 +3,12 @@ import { notFound } from "next/navigation";
 import { articles } from "../../../lib/articles";
 import BookExperience from "../../../components/BookExperience";
 
-export function generateStaticParams() {
-  return articles.map(article => ({ id: article.id }));
-}
+export function generateStaticParams() { return articles.map(article => ({ id: article.id })); }
 
 export function generateMetadata({ params }: { params: { id: string } }) {
   const article = articles.find(item => item.id === params.id);
   if (!article) return { title: "Article — The Knowledge Library" };
-  return {
-    title: `${article.title} — The Knowledge Library`,
-    description: article.subtitle,
-    openGraph: { title: article.title, description: article.subtitle, images: [article.image], type: "article" },
-  };
+  return { title: `${article.title} — The Knowledge Library`, description: article.subtitle, openGraph: { title: article.title, description: article.subtitle, images: [article.image], type: "article" } };
 }
 
 export default function ArticlePage({ params }: { params: { id: string } }) {
@@ -26,7 +20,7 @@ export default function ArticlePage({ params }: { params: { id: string } }) {
 
   return <main className="bookRoute">
     <header className="bookRouteNav"><Link href="/">← The Knowledge Library</Link><Link href="/search">Search</Link></header>
-    <BookExperience article={article} />
+    <BookExperience article={article} previous={previous} next={next} />
     <nav className="bookRelated" aria-label="Related articles">
       {previous && <Link href={`/article/${previous.id}`}><small>Previous book</small>{previous.title}</Link>}
       <Link href="/topics">Browse all topics →</Link>
