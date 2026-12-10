@@ -1,91 +1,59 @@
 import Link from "next/link";
+import { articles, categories } from "../lib/articles";
+
+export const metadata = {
+  title: "The Knowledge Library",
+  description: "Clear, beautifully designed explanations across science, culture, technology, and the human world.",
+};
 
 export default function HomePage() {
-  return (
-    <main className="shell">
-      <header className="nav">
-        <Link className="brand" href="/" aria-label="The Knowledge Library home">
-          <span className="brandMark">K</span>
-          <span><strong>The Knowledge</strong><em>Library</em></span>
-        </Link>
-        <nav aria-label="Primary navigation">
-          <Link href="/#discover">Discover</Link>
-          <Link href="/#subjects">Subjects</Link>
-          <Link href="/#latest">Latest</Link>
-        </nav>
-        <Link className="navButton" href="/search">Search library</Link>
-      </header>
+  const featured = articles.filter(article => article.featured).slice(0, 3);
+  const latest = articles.slice(0, 6);
+  const popular = articles.filter(article => article.popular).slice(0, 5);
 
-      <section className="hero">
-        <div className="heroCopy">
-          <p className="eyebrow">Ideas for curious minds</p>
-          <h1>Knowledge,<br /><i>beautifully explored.</i></h1>
-          <p className="lede">Clear, carefully written explanations across science, culture, technology, and the human world.</p>
-          <div className="heroActions">
-            <Link className="primary" href="/article/ai-creative-partner">Start reading</Link>
-            <Link className="textLink" href="#subjects">Explore subjects <span>→</span></Link>
-          </div>
-        </div>
-        <Link className="heroFeature" href="/article/ai-creative-partner">
-          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=82" alt="Artificial intelligence concept" />
-          <div className="featureLabel"><span>Editor&apos;s pick</span><b>06 min read</b></div>
-          <div className="featureText">
-            <p>Artificial Intelligence</p>
-            <h2>When AI becomes a creative partner</h2>
-            <span>Read the feature →</span>
-          </div>
-        </Link>
-      </section>
+  return <main className="kl-shell">
+    <header className="kl-nav">
+      <Link className="kl-brand" href="/" aria-label="The Knowledge Library home"><span>K</span><div><strong>The Knowledge</strong><em>Library</em></div></Link>
+      <nav aria-label="Primary navigation"><Link href="/#discover">Discover</Link><Link href="/topics">Topics</Link><Link href="/#latest">Latest</Link></nav>
+      <Link className="kl-search" href="/search">Search library</Link>
+    </header>
 
-      <section className="ticker" aria-label="Trending topics">
-        <span>Trending</span>
-        <Link href="/search?q=AI">Generative AI</Link>
-        <Link href="/search?q=climate">Climate resilience</Link>
-        <Link href="/search?q=memory">Human memory</Link>
-        <Link href="/search?q=quantum">Quantum computing</Link>
-      </section>
+    <section className="kl-hero" id="discover">
+      <div className="kl-hero-copy">
+        <p className="kl-eyebrow">Ideas for curious minds</p>
+        <h1>Knowledge,<br /><i>beautifully explored.</i></h1>
+        <p className="kl-lede">Clear, carefully written explanations across science, culture, technology, and the human world.</p>
+        <div className="kl-actions"><Link className="kl-primary" href={`/article/${articles[0].id}`}>Start reading</Link><Link className="kl-text" href="/topics">Explore subjects <span>→</span></Link></div>
+      </div>
+      <Link className="kl-feature" href={`/article/${articles[0].id}`}>
+        <img src={articles[0].image} alt="" />
+        <div className="kl-feature-bar"><span>Editor&apos;s pick</span><b>{articles[0].readTime} min read</b></div>
+        <div className="kl-feature-copy"><p>{articles[0].category}</p><h2>{articles[0].title}</h2><span>Read the feature →</span></div>
+      </Link>
+    </section>
 
-      <section className="section" id="discover">
-        <div className="sectionHeading"><div><p className="eyebrow">Selected reading</p><h2>Featured stories</h2></div><Link href="/search">View all →</Link></div>
-        <div className="featuredGrid">
-          <Card id="living-planet" image="photo-1470770841072-f978cf4d019e" category="Environment" title="The Living Planet in a Changing Climate" subtitle="What resilient ecosystems can teach us about adaptation" />
-          <Card id="knowledge-trust" image="photo-1451187580459-43490279c0fa" category="Digital Society" title="The Architecture of Trust in the Age of Algorithms" subtitle="How societies decide what information deserves confidence" />
-          <Card id="learning-science" image="photo-1523580846011-d3a5bc25702b" category="Education" title="Learning Is a Design Problem" subtitle="How retrieval, feedback, and practice improve durable understanding" />
-        </div>
-      </section>
+    <section className="kl-ticker" aria-label="Trending topics"><b>Trending</b>{["Generative AI","Climate resilience","Human memory","Quantum computing","The future of cities"].map(topic => <Link href={`/search?q=${encodeURIComponent(topic)}`} key={topic}>{topic}</Link>)}</section>
 
-      <section className="section splitSection" id="latest">
-        <div>
-          <div className="sectionHeading"><div><p className="eyebrow">Just published</p><h2>Latest from the library</h2></div></div>
-          <div className="articleList">
-            <Row id="human-memory" image="photo-1500530855697-b586d89ba3ee" category="Psychology" title="How the Mind Stores a Life" date="Dec 5" />
-            <Row id="quantum-computing" image="photo-1635070041078-e363dbe005cb" category="Technology" title="Quantum Computing Beyond the Hype" date="Dec 2" />
-            <Row id="ancient-cities" image="photo-1539650116574-75c0c6d73f6e" category="History" title="The Civilizations Built on Shared Knowledge" date="Nov 28" />
-            <Row id="economic-resilience" image="photo-1526304640581-d334cdbbf45e" category="Economics" title="Economies Built for Resilience" date="Nov 24" />
-          </div>
-        </div>
-        <aside className="popular">
-          <p className="eyebrow">Most read this week</p>
-          <ol>
-            <li><Link href="/article/exoplanets"><b>01</b><span>Reading the Atmospheres of Other Worlds<small>Space &amp; Astronomy</small></span></Link></li>
-            <li><Link href="/article/human-microbiome"><b>02</b><span>The Human Microbiome<small>Medicine</small></span></Link></li>
-            <li><Link href="/article/media-literacy"><b>03</b><span>The Media Literacy Challenge<small>Communication</small></span></Link></li>
-            <li><Link href="/article/beautiful-proof"><b>04</b><span>The Beautiful Logic of Proof<small>Mathematics</small></span></Link></li>
-          </ol>
-        </aside>
-      </section>
+    <section className="kl-section">
+      <div className="kl-heading"><div><p className="kl-eyebrow">Selected reading</p><h2>Featured stories</h2></div><Link href="/topics">View all topics →</Link></div>
+      <div className="kl-featured-grid">{featured.map(article => <Link className="kl-card" href={`/article/${article.id}`} key={article.id}><div><img src={article.image} alt="" /></div><p>{article.category}</p><h3>{article.title}</h3><span>{article.subtitle}</span></Link>)}</div>
+    </section>
 
-      <section className="section" id="subjects">
-        <div className="sectionHeading"><div><p className="eyebrow">Browse the collection</p><h2>Explore subjects</h2></div></div>
-        <div className="subjectGrid">
-          {[["Science & Technology","science-technology","01"],["Artificial Intelligence","artificial-intelligence","02"],["Environment & Climate","environment-climate","03"],["Psychology","psychology","04"],["History & Culture","history-culture","05"],["Education","education","06"]].map(([name,slug,number])=><Link href={`/subject/${slug}`} key={slug}><b>{number}</b><span>{name}</span><i>→</i></Link>)}
-        </div>
-      </section>
+    <section className="kl-section kl-split" id="latest">
+      <div>
+        <div className="kl-heading"><div><p className="kl-eyebrow">Just published</p><h2>Latest from the library</h2></div></div>
+        <div className="kl-list">{latest.map(article => <Link className="kl-row" href={`/article/${article.id}`} key={article.id}><img src={article.image} alt="" /><div><p>{article.category}</p><h3>{article.title}</h3></div><time>{article.date}</time><b>→</b></Link>)}</div>
+      </div>
+      <aside className="kl-popular"><p className="kl-eyebrow">Most read this week</p><ol>{popular.map((article, index) => <li key={article.id}><Link href={`/article/${article.id}`}><b>{String(index + 1).padStart(2, "0")}</b><span>{article.title}<small>{article.category}</small></span></Link></li>)}</ol></aside>
+    </section>
 
-      <footer><Link className="brand" href="/"><span className="brandMark">K</span><span><strong>The Knowledge</strong><em>Library</em></span></Link><p>Clear thinking for a changing world.</p><span>© 2026 The Knowledge Library</span></footer>
-    </main>
-  );
+    <section className="kl-section" id="subjects">
+      <div className="kl-heading"><div><p className="kl-eyebrow">Browse the collection</p><h2>Explore subjects</h2></div><Link href="/topics">See every topic →</Link></div>
+      <div className="kl-subject-grid">{categories.map(([name, slug], index) => <Link href={`/subject/${slug}`} key={slug}><b>{String(index + 1).padStart(2, "0")}</b><span>{name}</span><i>→</i></Link>)}</div>
+    </section>
+
+    <section className="kl-daily"><p className="kl-eyebrow">Daily knowledge</p><blockquote>“The richest human understanding begins when we stay curious about what we do not yet know.”</blockquote><Link href={`/article/${articles[(new Date().getDate()) % articles.length].id}`}>Read today&apos;s idea →</Link></section>
+
+    <footer className="kl-footer"><Link className="kl-brand" href="/"><span>K</span><div><strong>The Knowledge</strong><em>Library</em></div></Link><p>Clear thinking for a changing world.</p><small>© 2026 The Knowledge Library</small></footer>
+  </main>;
 }
-
-function Card({id,image,category,title,subtitle}:{id:string,image:string,category:string,title:string,subtitle:string}){return <Link className="featureCard" href={`/article/${id}`}><div className="cardImage"><img src={`https://images.unsplash.com/${image}?auto=format&fit=crop&w=900&q=80`} alt="" /></div><p>{category}</p><h3>{title}</h3><span>{subtitle}</span></Link>}
-function Row({id,image,category,title,date}:{id:string,image:string,category:string,title:string,date:string}){return <Link className="row" href={`/article/${id}`}><img src={`https://images.unsplash.com/${image}?auto=format&fit=crop&w=300&q=80`} alt="" /><div><p>{category}</p><h3>{title}</h3></div><time>{date}</time><b>→</b></Link>}
