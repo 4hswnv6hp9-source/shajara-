@@ -4,7 +4,13 @@ const LANG_NAMES: Record<string, string> = { en: "en", uz: "uz", ru: "ru" };
 
 function decodeEntities(value: string): string {
   const named: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
-  return value.replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n))).replace(/&#x([\da-f]+);/gi, (_, n: string) => String.fromCodePoint(parseInt(n, 16))).replace(/&([a-z]+);/gi, (entity, name: string) => named[name.toLower()] ?? entity).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim();
+  return value
+    .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([\da-f]+);/gi, (_, n: string) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&([a-z]+);/gi, (entity, name: string) => named[name.toLowerCase()] ?? entity)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function detectLanguage(text: string): string {
@@ -17,7 +23,13 @@ function detectLanguage(text: string): string {
 }
 
 async function libreTranslate(text: string, source: string, target: string, endpoint: string, apiKey?: string) {
-  const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q: text, source, target, format: "text", api_key: apiKey || undefined }), cache: "no-store", signal: AbortSignal.timeout(8000) });
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ q: text, source, target, format: "text", api_key: apiKey || undefined }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(8000),
+  });
   if (!response.ok) throw new Error("LibreTranslate unavailable");
   const data = await response.json();
   if (typeof data.translatedText !== "string") throw new Error("No translation returned");
@@ -25,7 +37,10 @@ async function libreTranslate(text: string, source: string, target: string, endp
 }
 
 async function myMemoryTranslate(text: string, source: string, target: string) {
-  const response = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${source}%7C${target}`, { cache: "no-store", signal: AbortSignal.timeout(8000) });
+  const response = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${source}%7C${target}`, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(8000),
+  });
   if (!response.ok) throw new Error("Translation provider unavailable");
   const data = await response.json();
   const translated = data?.responseData?.translatedText;
